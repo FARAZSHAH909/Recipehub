@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loading... - RecipeHub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .glass-effect { backdrop-filter: blur(10px); background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); }
+        .ingredient-checked { text-decoration: line-through; opacity: 0.6; }
+        .step-number { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        @keyframes slideIn { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
+        .slide-in { animation: slideIn 0.6s ease forwards; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white/95 backdrop-blur-md shadow-xl sticky top-0 z-50 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center space-x-3 group">
+                        <div class="w-12 h-12 bg-gradient-to-r from-orange-400 to-pink-500 rounded-xl flex items-center justify-center transform group-hover:scale-110 transition-all duration-300">
+                            <i class="fas fa-utensils text-white text-xl"></i>
+                        </div>
+                        <span class="text-3xl font-bold bg-gradient-to-r from-orange-500 to-pink-500 bg-clip-text text-transparent">RecipeHub</span>
+                    </a>
+                </div>
+                
+                <div class="hidden md:flex flex-1 max-w-2xl mx-8">
+                    <div class="relative w-full group">
+                        <input type="text" placeholder="Search for delicious recipes..." 
+                               class="w-full px-6 py-4 pl-14 pr-6 bg-gray-50 border-2 border-gray-200 rounded-2xl focus:outline-none focus:ring-4 focus:ring-orange-200 focus:border-orange-400 transition-all duration-300">
+                        <i class="fas fa-search absolute left-5 top-5 text-gray-400 group-focus-within:text-orange-500 transition-colors duration-300"></i>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-orange-500 font-medium text-lg transition-all duration-300">Home</a>
+                    <a href="browse-recipes.html" class="text-gray-700 hover:text-orange-500 font-medium text-lg transition-all duration-300">Browse</a>
+                    <a href="add-recipe.html" class="bg-gradient-to-r from-orange-500 to-pink-500 text-white px-6 py-3 rounded-xl font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-300">Add Recipe</a>
+                    <a href="profile.html" class="w-10 h-10 bg-gradient-to-r from-purple-400 to-pink-400 rounded-full flex items-center justify-center text-white font-semibold hover:shadow-lg transform hover:scale-110 transition-all duration-300">JD</a>
+                </div>
+                
+                <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors duration-300">
+                    <i class="fas fa-bars text-gray-700 text-xl"></i>
+                </button>
+            </div>
+            <div id="mobileMenu" class="hidden md:hidden bg-white shadow-lg">
+                <div class="px-4 py-6 space-y-4">
+                    <a href="index.html" class="block text-gray-700 hover:text-orange-500 font-medium text-lg transition-all duration-300">Home</a>
+                    <a href="browse-recipes.html" class="block text-gray-700 hover:text-orange-500 font-medium text-lg transition-all duration-300">Browse</a>
+                    <a href="add-recipe.html" class="block text-gray-700 hover:text-orange-500 font-medium text-lg transition-all duration-300">Add Recipe</a>
+                    <a href="profile.html" class="block text-gray-700 hover:text-orange-500 font-medium text-lg transition-all duration-300">Profile</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Recipe Hero Section -->
+        <div class="relative bg-gradient-to-br from-orange-400 via-pink-500 to-purple-600 py-12 recipe-hero">
+            <div class="absolute inset-0 bg-black/20"></div>
+            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <!-- Recipe Image -->
+                    <div class="relative group">
+                        <div class="absolute inset-0 bg-gradient-to-r from-orange-400 to-pink-500 rounded-3xl blur-xl opacity-30 group-hover:opacity-50 transition-opacity duration-500"></div>
+                        <div class="relative bg-white p-4 rounded-3xl shadow-2xl">
+                            <img src="/placeholder.svg?height=500&width=600" alt="Recipe Image" 
+                                 class="w-full h-96 lg:h-[500px] object-cover rounded-2xl">
+                            <div class="absolute top-8 right-8 flex space-x-3">
+                                <button class="like-button bg-white/90 backdrop-blur-sm p-3 rounded-full shadow-lg hover:bg-white hover:scale-110 transition-all duration-300">
+                                    <i class="far fa-heart text-red-500 text-xl"></i>
+                                </button>
+                                <button class="share-button bg-white/90 backdrop-blur-sm p-3 rounded-full shadow-lg hover:bg-white hover:scale-110 transition-all duration-300">
+                                    <i class="fas fa-share-alt text-gray-600 text-xl"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Recipe Info -->
+                    <div class="text-white">
+                        <div class="flex items-center space-x-3 mb-4">
+                            <div class="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center">
+                                <span class="text-white font-bold">XX</span>
+                            </div>
+                            <div>
+                                <p class="text-white/80">Recipe by</p>
+                                <p class="font-semibold">Loading...</p>
+                            </div>
+                        </div>
+                        
+                        <h1 class="text-5xl lg:text-6xl font-bold mb-6 leading-tight">Loading...</h1>
+                        <p class="text-xl text-white/90 mb-8 leading-relaxed">Loading recipe description...</p>
+                        
+                        <!-- Recipe Stats -->
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8 recipe-stats">
+                            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 text-center border border-white/20">
+                                <i class="fas fa-clock text-3xl mb-3 text-orange-300"></i>
+                                <div class="text-sm text-white/80">Prep Time</div>
+                                <div class="font-bold text-lg prep-time">0 min</div>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 text-center border border-white/20">
+                                <i class="fas fa-fire text-3xl mb-3 text-red-300"></i>
+                                <div class="text-sm text-white/80">Cook Time</div>
+                                <div class="font-bold text-lg cook-time">0 min</div>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 text-center border border-white/20">
+                                <i class="fas fa-users text-3xl mb-3 text-blue-300"></i>
+                                <div class="text-sm text-white/80">Servings</div>
+                                <div class="font-bold text-lg" id="servingCount">0</div>
+                            </div>
+                            <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-4 text-center border border-white/20">
+                                <i class="fas fa-signal text-3xl mb-3 text-green-300"></i>
+                                <div class="text-sm text-white/80">Difficulty</div>
+                                <div class="font-bold text-lg difficulty">Unknown</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Rating -->
+                        <div class="flex items-center space-x-4 mb-8">
+                            <div class="flex text-yellow-300 text-2xl">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                            <span class="text-white/90 text-lg font-semibold">0.0 (0 likes)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Serving Adjuster -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-10">
+            <div class="bg-white rounded-3xl shadow-2xl p-8 border border-gray-100">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-2xl font-bold text-gray-800">Adjust Recipe Size</h3>
+                    <div class="flex items-center space-x-6">
+                        <span class="text-gray-600 font-medium">Servings:</span>
+                        <div class="flex items-center space-x-4 bg-gray-50 rounded-2xl p-2">
+                            <button id="decreaseServing" class="w-12 h-12 bg-gradient-to-r from-orange-500 to-pink-500 text-white rounded-xl hover:shadow-lg transform hover:scale-105 transition-all duration-300 flex items-center justify-center">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                            <span class="text-2xl font-bold text-gray-800 min-w-[3rem] text-center" id="currentServing">0</span>
+                            <button id="increaseServing" class="w-12 h-12 bg-gradient-to-r from-orange-500 to-pink-500 text-white rounded-xl hover:shadow-lg transform hover:scale-105 transition-all duration-300 flex items-center justify-center">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recipe Content -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-12">
+                <!-- Ingredients -->
+                <div class="lg:col-span-1">
+                    <div class="bg-white rounded-3xl shadow-2xl p-8 sticky top-32 border border-gray-100">
+                        <h2 class="text-3xl font-bold text-gray-800 mb-8 flex items-center">
+                            <i class="fas fa-list-ul text-orange-500 mr-3"></i>
+                            Ingredients
+                        </h2>
+                        <ul id="ingredientsList" class="space-y-4">
+                            <li class="flex items-center group p-3 rounded-xl hover:bg-gray-50 transition-all duration-300">
+                                <input type="checkbox" class="mr-4 w-5 h-5 text-orange-500 rounded-lg focus:ring-orange-500 focus:ring-2">
+                                <span class="text-gray-700 font-medium group-hover:text-gray-900 transition-colors duration-300">Loading...</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Instructions -->
+                <div class="lg:col-span-2">
+                    <div class="bg-white rounded-3xl shadow-2xl p-8 border border-gray-100">
+                        <h2 class="text-3xl font-bold text-gray-800 mb-8 flex items-center">
+                            <i class="fas fa-clipboard-list text-orange-500 mr-3"></i>
+                            Instructions
+                        </h2>
+                        <div class="space-y-8 instructions-container">
+                            <div class="flex group slide-in" style="animation-delay: 0.1s;">
+                                <div class="flex-shrink-0 w-12 h-12 step-number text-white rounded-2xl flex items-center justify-center font-bold text-lg mr-6 shadow-lg">1</div>
+                                <div class="flex-1 pt-2">
+                                    <p class="text-gray-700 text-lg leading-relaxed group-hover:text-gray-900 transition-colors duration-300">Loading instructions...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reviews Section -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+            <div class="bg-white rounded-3xl shadow-2xl p-8 border border-gray-100 reviews-container">
+                <h2 class="text-3xl font-bold text-gray-800 mb-8 flex items-center">
+                    <i class="fas fa-comments text-orange-500 mr-3"></i>
+                    Reviews & Comments
+                </h2>
+                
+                <!-- Add Review Form -->
+                <div class="mb-12 p-8 bg-gradient-to-r from-orange-50 to-pink-50 rounded-3xl border border-orange-100">
+                    <h3 class="text-xl font-bold text-gray-800 mb-6">Leave a Review</h3>
+                    <div class="flex items-center mb-6">
+                        <span class="text-gray-700 font-medium mr-4">Your Rating:</span>
+                        <div class="flex space-x-2" id="ratingStars">
+                            <i class="far fa-star text-3xl text-yellow-400 cursor-pointer hover:fas transition-all duration-300" data-rating="1"></i>
+                            <i class="far fa-star text-3xl text-yellow-400 cursor-pointer hover:fas transition-all duration-300" data-rating="2"></i>
+                            <i class="far fa-star text-3xl text-yellow-400 cursor-pointer hover:fas transition-all duration-300" data-rating="3"></i>
+                            <i class="far fa-star text-3xl text-yellow-400 cursor-pointer hover:fas transition-all duration-300" data-rating="4"></i>
+                            <i class="far fa-star text-3xl text-yellow-400 cursor-pointer hover:fas transition-all duration-300" data-rating="5"></i>
+                        </div>
+                    </div>
+                    <textarea id="reviewText" placeholder="Share your experience with this recipe..." 
+                              class="w-full p-6 border-2 border-gray-200 rounded-2xl focus:outline-none focus:ring-4 focus:ring-orange-200 focus:border-orange-400 mb-6 text-gray-700 placeholder-gray-400 resize-none" rows="4"></textarea>
+                    <button class="bg-gradient-to-r from-orange-500 to-pink-500 text-white px-8 py-4 rounded-2xl font-bold hover:shadow-lg transform hover:scale-105 transition-all duration-300">
+                        <i class="fas fa-paper-plane mr-2"></i>Submit Review
+                    </button>
+                </div>
+                
+                <!-- Comments List -->
+                <div class="space-y-8 comments-list">
+                    <p class="text-gray-600 text-center">Loading comments...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Related Recipes (Static Placeholder) -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+            <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">You Might Also Like</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-white rounded-3xl shadow-xl overflow-hidden hover:shadow-2xl transition-all duration-500 cursor-pointer card-hover border border-gray-100">
+                    <div class="relative overflow-hidden">
+                        <img src="/placeholder.svg?height=200&width=300" alt="Pasta Amatriciana" class="w-full h-48 object-cover hover:scale-110 transition-transform duration-700">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-sm font-semibold text-gray-700">
+                            <i class="fas fa-heart text-red-500 mr-1"></i>234
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-gray-800 mb-2 text-lg">Pasta Amatriciana</h3>
+                        <p class="text-gray-600 mb-4 text-sm leading-relaxed">Classic Roman pasta with tomatoes and guanciale</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1 text-orange-500"></i>
+                                <span>25 min</span>
+                            </div>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-3xl shadow-xl overflow-hidden hover:shadow-2xl transition-all duration-500 cursor-pointer card-hover border border-gray-100">
+                    <div class="relative overflow-hidden">
+                        <img src="/placeholder.svg?height=200&width=300" alt="Cacio e Pepe" class="w-full h-48 object-cover hover:scale-110 transition-transform duration-700">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-sm font-semibold text-gray-700">
+                            <i class="fas fa-heart text-red-500 mr-1"></i>189
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-gray-800 mb-2 text-lg">Cacio e Pepe</h3>
+                        <p class="text-gray-600 mb-4 text-sm leading-relaxed">Simple cheese and pepper pasta perfection</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1 text-orange-500"></i>
+                                <span>15 min</span>
+                            </div>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-3xl shadow-xl overflow-hidden hover:shadow-2xl transition-all duration-500 cursor-pointer card-hover border border-gray-100">
+                    <div class="relative overflow-hidden">
+                        <img src="/placeholder.svg?height=200&width=300" alt="Aglio e Olio" class="w-full h-48 object-cover hover:scale-110 transition-transform duration-700">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-sm font-semibold text-gray-700">
+                            <i class="fas fa-heart text-red-500 mr-1"></i>156
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-gray-800 mb-2 text-lg">Aglio e Olio</h3>
+                        <p class="text-gray-600 mb-4 text-sm leading-relaxed">Elegant garlic and olive oil pasta</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1 text-orange-500"></i>
+                                <span>20 min</span>
+                            </div>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-3xl shadow-xl overflow-hidden hover:shadow-2xl transition-all duration-500 cursor-pointer card-hover border border-gray-100">
+                    <div class="relative overflow-hidden">
+                        <img src="/placeholder.svg?height=200&width=300" alt="Pasta Puttanesca" class="w-full h-48 object-cover hover:scale-110 transition-transform duration-700">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-sm font-semibold text-gray-700">
+                            <i class="fas fa-heart text-red-500 mr-1"></i>278
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="font-bold text-gray-800 mb-2 text-lg">Pasta Puttanesca</h3>
+                        <p class="text-gray-600 mb-4 text-sm leading-relaxed">Bold flavored pasta with olives and capers</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1 text-orange-500"></i>
+                                <span>30 min</span>
+                            </div>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+                <div class="md:col-span-2">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-12 h-12 bg-gradient-to-r from-orange-400 to-pink-500 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-utensils text-white text-xl"></i>
+                        </div>
+                        <span class="text-3xl font-bold bg-gradient-to-r from-orange-400 to-pink-500 bg-clip-text text-transparent">RecipeHub</span>
+                    </div>
+                    <p class="text-gray-400 text-lg leading-relaxed mb-8 max-w-md">Discover and share amazing recipes from around the world. Join our community of passionate food lovers.</p>
+                    
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-12 h-12 bg-gray-800 hover:bg-gradient-to-r hover:from-orange-400 hover:to-pink-500 rounded-xl flex items-center justify-center transition-all duration-300 transform hover:scale-110">
+                            <i class="fab fa-facebook text-xl"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-gray-800 hover:bg-gradient-to-r hover:from-orange-400 hover:to-pink-500 rounded-xl flex items-center justify-center transition-all duration-300 transform hover:scale-110">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-gray-800 hover:bg-gradient-to-r hover:from-orange-400 hover:to-pink-500 rounded-xl flex items-center justify-center transition-all duration-300 transform hover:scale-110">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-gray-800 hover:bg-gradient-to-r hover:from-orange-400 hover:to-pink-500 rounded-xl flex items-center justify-center transition-all duration-300 transform hover:scale-110">
+                            <i class="fab fa-youtube text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-6 text-white">Quick Links</h3>
+                    <ul class="space-y-4">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white transition-colors duration-300 flex items-center space-x-2"><i class="fas fa-home w-4"></i><span>Home</span></a></li>
+                        <li><a href="browse-recipes.html" class="text-gray-400 hover:text-white transition-colors duration-300 flex items-center space-x-2"><i class="fas fa-search w-4"></i><span>Browse Recipes</span></a></li>
+                        <li><a href="add-recipe.html" class="text-gray-400 hover:text-white transition-colors duration-300 flex items-center space-x-2"><i class="fas fa-plus w-4"></i><span>Add Recipe</span></a></li>
+                        <li><a href="profile.html" class="text-gray-400 hover:text-white transition-colors duration-300 flex items-center space-x-2"><i class="fas fa-user w-4"></i><span>Profile</span></a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-6 text-white">Categories</h3>
+                    <ul class="space-y-4">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">Breakfast</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">Lunch</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">Dinner</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">Desserts</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">Healthy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center">
+                <p class="text-gray-400">© 2025 RecipeHub. All rights reserved. Made with ❤️ for food lovers.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/recipe-detail.js"></script>
+</body>
+</html>

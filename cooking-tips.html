@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cooking Tips & Techniques - RecipeHub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .tip-gradient-1 { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .tip-gradient-2 { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .tip-gradient-3 { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); }
+        .tip-gradient-4 { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); }
+        .tip-gradient-5 { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); }
+        @keyframes slideInLeft { from { opacity: 0; transform: translateX(-50px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes slideInRight { from { opacity: 0; transform: translateX(50px); } to { opacity: 1; transform: translateX(0); } }
+        .slide-in-left { animation: slideInLeft 0.6s ease forwards; }
+        .slide-in-right { animation: slideInRight 0.6s ease forwards; }
+        .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+        .accordion-content.active { max-height: 500px; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white/95 backdrop-blur-md shadow-xl sticky top-0 z-50 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center space-x-3 group">
+                        <div class="w-12 h-12 bg-gradient-to-r from-orange-400 to-pink-500 rounded-xl flex items-center justify-center transform group-hover:scale-110 transition-all duration-300">
+                            <i class="fas fa-utensils text-white text-xl"></i>
+                        </div>
+                        <span class="text-3xl font-bold bg-gradient-to-r from-orange-500 to-pink-500 bg-clip-text text-transparent">RecipeHub</span>
+                    </a>
+                </div>
+                
+                <div class="hidden md:flex flex-1 max-w-2xl mx-8">
+                    <div class="relative w-full group">
+                        <input type="text" placeholder="Search cooking tips..." 
+                               class="w-full px-6 py-4 pl-14 pr-6 bg-gray-50 border-2 border-gray-200 rounded-2xl focus:outline-none focus:ring-4 focus:ring-orange-200 focus:border-orange-400 transition-all duration-300">
+                        <i class="fas fa-search absolute left-5 top-5 text-gray-400 group-focus-within:text-orange-500 transition-colors duration-300"></i>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-orange-500 font-medium text-lg transition-all duration-300">Home</a>
+                    <a href="browse-recipes.html" class="text-gray-700 hover:text-orange-500 font-medium text-lg transition-all duration-300">Browse</a>
+                    <a href="recipe-collections.html" class="text-gray-700 hover:text-orange-500 font-medium text-lg transition-all duration-300">Collections</a>
+                    <a href="cooking-tips.html" class="bg-gradient-to-r from-orange-500 to-pink-500 text-white px-6 py-3 rounded-xl font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-300">Tips</a>
+                    <a href="add-recipe.html" class="bg-gradient-to-r from-orange-500 to-pink-500 text-white px-6 py-3 rounded-xl font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-300">Add Recipe</a>
+                    <a href="profile.html" class="w-10 h-10 bg-gradient-to-r from-purple-400 to-pink-400 rounded-full flex items-center justify-center text-white font-semibold hover:shadow-lg transform hover:scale-110 transition-all duration-300">JD</a>
+                </div>
+                
+                <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors duration-300">
+                    <i class="fas fa-bars text-gray-700 text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="relative tip-gradient-1 py-20 overflow-hidden">
+        <div class="absolute inset-0 bg-black/20"></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">
+                Cooking 
+                <span class="bg-gradient-to-r from-yellow-300 to-orange-300 bg-clip-text text-transparent">Tips</span>
+                <br>& Techniques
+            </h1>
+            <p class="text-xl md:text-2xl text-white/90 mb-12 max-w-3xl mx-auto leading-relaxed">
+                Master the art of cooking with expert tips, professional techniques, and insider secrets from top chefs
+            </p>
+            <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                <button class="bg-white text-gray-800 px-10 py-5 rounded-2xl font-bold text-lg hover:shadow-2xl transform hover:scale-105 transition-all duration-300 flex items-center space-x-3">
+                    <i class="fas fa-play"></i>
+                    <span>Watch Video Tutorials</span>
+                </button>
+                <button class="bg-white/20 backdrop-blur-sm text-white px-10 py-5 rounded-2xl font-bold text-lg hover:shadow-2xl transform hover:scale-105 transition-all duration-300 flex items-center space-x-3 border border-white/30">
+                    <i class="fas fa-book-open"></i>
+                    <span>Browse All Tips</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Tips Section -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-6">Essential Cooking Tips</h2>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto">Quick tips that will instantly improve your cooking skills</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Tip 1 -->
+            <div class="bg-white rounded-3xl shadow-2xl p-8 hover:shadow-3xl transition-all duration-500 cursor-pointer card-hover border border-gray-100 slide-in-left">
+                <div class="w-16 h-16 tip-gradient-2 rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fas fa-thermometer-half text-3xl text-white"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-800 mb-4">Temperature Control</h3>
+                <p class="text-gray-600 leading-relaxed mb-6">Master the art of temperature control for perfect cooking results every time. Learn when to use high, medium, and low heat.</p>
+                <div class="flex items-center justify-between">
+                    <span class="text-orange-500 font-semibold">Beginner Friendly</span>
+                    <button class="bg-gradient-to-r from-pink-500 to-red-500 text-white px-4 py-2 rounded-xl font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-300">
+                        Learn More
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tip 2 -->
+            <div class="bg-white rounded-3xl shadow-2xl p-8 hover:shadow-3xl transition-all duration-500 cursor-pointer card-hover border border-gray-100 slide-in-left" style="animation-delay: 0.1s;">
+                <div class="w-16 h-16 tip-gradient-3 rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fas fa-cut text-3xl text-white"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-800 mb-4">Knife Skills</h3>
+                <p class="text-gray-600 leading-relaxed mb-6">Proper knife techniques for efficient and safe food preparation. Learn different cuts and how to maintain your knives.</p>
+                <div class="flex items-center justify-between">
+                    <span class="text-blue-500 font-semibold">Essential Skill</span>
+                    <button class="bg-gradient-to-r from-blue-500 to-cyan-500 text-white px-4 py-2 rounded-xl font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-300">
+                        Learn More
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tip 3 -->
+            <div class="bg-white rounded-3xl shadow-2xl p-8 hover:shadow-3xl transition-all duration-500 cursor-pointer card-hover border border-gray-100 slide-in-left" style="animation-delay: 0.2s;">
+                <div class="w-16 h-16 tip-gradient-4 rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fas fa-balance-scale text-3xl text-white"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-800 mb-4">Seasoning Balance</h3>
+                <p class="text-gray-600 leading-relaxed mb-6">Learn how to balance flavors with salt, acid, fat, and heat. Transform ordinary dishes into extraordinary meals.</p>
+                <div class="flex items-center justify-between">
+                    <span class="text-green-500 font-semibold">Flavor Master</span>
+                    <button class="bg-gradient-to-r from-green-500 to-teal-500 text-white px-4 py-2 rounded-xl font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-300">
+                        Learn More
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tip 4 -->
+            <div class="bg-white rounded-3xl shadow-2xl p-8 hover:shadow-3xl transition-all duration-500 cursor-pointer card-hover border border-gray-100 slide-in-right">
+                <div class="w-16 h-16 tip-gradient-5 rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fas fa-clock text-3xl text-white"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-800 mb-4">Timing & Prep</h3>
+                <p class="text-gray-600 leading-relaxed mb-6">Master mise en place and timing to cook multiple dishes simultaneously without stress or burnt food.</p>
+                <div class="flex items-center justify-between">
+                    <span class="text-yellow-500 font-semibold">Time Saver</span>
+                    <button class="bg-gradient-to-r from-yellow-500 to-orange-500 text-white px-4 py-2 rounded-xl font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-300">
+                        Learn More
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tip 5 -->
+            <div class="bg-white rounded-3xl shadow-2xl p-8 hover:shadow-3xl transition-all duration-500 cursor-pointer card-hover border border-gray-100 slide-in-right" style="animation-delay: 0.1s;">
+                <div class="w-16 h-16 tip-gradient-1 rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fas fa-fire text-3xl text-white"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-800 mb-4">Searing Techniques</h3>
+                <p class="text-gray-600 leading-relaxed mb-6">Perfect searing for meats and vegetables. Learn when and how to achieve that beautiful golden-brown crust.</p>
+                <div class="flex items-center justify-between">
+                    <span class="text-purple-500 font-semibold">Pro Technique</span>
+                    <button class="bg-gradient-to-r from-purple-500 to-indigo-500 text-white px-4 py-2 rounded-xl font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-300">
+                        Learn More
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tip 6 -->
+            <div class="bg-white rounded-3xl shadow-2xl p-8 hover:shadow-3xl transition-all duration-500 cursor-pointer card-hover border border-gray-100 slide-in-right" style="animation-delay: 0.2s;">
+                <div class="w-16 h-16 tip-gradient-2 rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fas fa-leaf text-3xl text-white"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-gray-800 mb-4">Fresh Herbs</h3>
+                <p class="text-gray-600 leading-relaxed mb-6">How to select, store, and use fresh herbs to elevate your dishes. Learn which herbs pair best with different ingredients.</p>
+                <div class="flex items-center justify-between">
+                    <span class="text-green-500 font-semibold">Flavor Boost</span>
+                    <button class="bg-gradient-to-r from-green-500 to-emerald-500 text-white px-4 py-2 rounded-xl font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-300">
+                        Learn More
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cooking Techniques Section -->
+    <div class="bg-gradient-to-r from-gray-50 to-gray-100 py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-6">Master Cooking Techniques</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">Learn fundamental cooking methods that every home cook should know</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Technique 1 -->
+                <div class="bg-white rounded-3xl shadow-2xl overflow-hidden hover:shadow-3xl transition-all duration-500 card-hover border border-gray-100">
+                    <div class="relative">
+                        <img src="data:image/jpeg;base64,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" alt="Sautéing Technique" class="w-full h-64 object-cover">
+                        <div class="absolute top-4 left-4 bg-gradient-to-r from-orange-500 to-pink-500 text-white px-4 py-2 rounded-full font-semibold">
+                            Video Tutorial
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Sautéing & Pan-Frying</h3>
+                        <p class="text-gray-600 leading-relaxed mb-6">Master the art of sautéing vegetables and pan-frying proteins. Learn the difference between sautéing, pan-frying, and stir-frying.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-4">
+                                <span class="text-gray-500 text-sm">⏱️ 15 min read</span>
+                                <span class="text-gray-500 text-sm">📹 Video included</span>
+                            </div>
+                            <button class="bg-gradient-to-r from-orange-500 to-pink-500 text-white px-6 py-3 rounded-xl font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-300">
+                                Watch & Learn
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Technique 2 -->
+                <div class="bg-white rounded-3xl shadow-2xl overflow-hidden hover:shadow-3xl transition-all duration-500 card-hover border border-gray-100">
+                    <div class="relative">
+                        <img src="data:image/jpeg;base64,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" alt="Braising Technique" class="w-full h-64 object-cover">
+                        <div class="absolute top-4 left-4 bg-gradient-to-r from-blue-500 to-cyan-500 text-white px-4 py-2 rounded-full font-semibold">
+                            Step-by-Step
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-4">Braising & Slow Cooking</h3>
+                        <p class="text-gray-600 leading-relaxed mb-6">Learn how to braise tough cuts of meat into tender, flavorful dishes. Perfect for comfort food and meal prep.</p>
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-4">
+                                <span class="text-gray-500 text-sm">⏱️ 20 min read</span>
+                                <span class="text-gray-500 text-sm">📖 Detailed guide</span>
+                            </div>
+                            <button class="bg-gradient-to-r from-blue-500 to-cyan-500 text-white px-6 py-3 rounded-xl font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-300">
+                                Read Guide
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-6">Frequently Asked Questions</h2>
+            <p class="text-xl text-gray-600">Common cooking questions answered by our expert chefs</p>
+        </div>
+
+        <div class="space-y-6">
+            <!-- FAQ 1 -->
+            <div class="bg-white rounded-3xl shadow-lg border border-gray-100 overflow-hidden">
+                <button class="accordion-trigger w-full p-8 text-left flex items-center justify-between hover:bg-gray-50 transition-colors duration-300">
+                    <h3 class="text-xl font-bold text-gray-800">How do I know when my pan is hot enough?</h3>
+                    <i class="fas fa-chevron-down text-gray-400 transform transition-transform duration-300"></i>
+                </button>
+                <div class="accordion-content px-8 pb-8">
+                    <p class="text-gray-600 leading-relaxed">There are several ways to test if your pan is ready: the water droplet test (a drop of water should sizzle and evaporate quickly), the hand test (hold your hand 5 inches above the pan to feel the heat), or simply wait 2-3 minutes after turning on medium-high heat for most pans.</p>
+                </div>
+            </div>
+
+            <!-- FAQ 2 -->
+            <div class="bg-white rounded-3xl shadow-lg border border-gray-100 overflow-hidden">
+                <button class="accordion-trigger w-full p-8 text-left flex items-center justify-between hover:bg-gray-50 transition-colors duration-300">
+                    <h3 class="text-xl font-bold text-gray-800">What's the difference between simmering and boiling?</h3>
+                    <i class="fas fa-chevron-down text-gray-400 transform transition-transform duration-300"></i>
+                </button>
+                <div class="accordion-content px-8 pb-8">
+                    <p class="text-gray-600 leading-relaxed">Boiling occurs at 212°F (100°C) with large, vigorous bubbles breaking the surface. Simmering happens at 185-205°F (85-96°C) with small, gentle bubbles occasionally breaking the surface. Simmering is ideal for delicate foods and developing flavors slowly.</p>
+                </div>
+            </div>
+
+            <!-- FAQ 3 -->
+            <div class="bg-white rounded-3xl shadow-lg border border-gray-100 overflow-hidden">
+                <button class="accordion-trigger w-full p-8 text-left flex items-center justify-between hover:bg-gray-50 transition-colors duration-300">
+                    <h3 class="text-xl font-bold text-gray-800">How do I prevent my garlic from burning?</h3>
+                    <i class="fas fa-chevron-down text-gray-400 transform transition-transform duration-300"></i>
+                </button>
+                <div class="accordion-content px-8 pb-8">
+                    <p class="text-gray-600 leading-relaxed">Add garlic after other aromatics like onions, use lower heat, slice rather than mince for longer cooking, or add it later in the cooking process. Burnt garlic tastes bitter and can ruin a dish, so watch it carefully and remove the pan from heat if it starts browning too quickly.</p>
+                </div>
+            </div>
+
+            <!-- FAQ 4 -->
+            <div class="bg-white rounded-3xl shadow-lg border border-gray-100 overflow-hidden">
+                <button class="accordion-trigger w-full p-8 text-left flex items-center justify-between hover:bg-gray-50 transition-colors duration-300">
+                    <h3 class="text-xl font-bold text-gray-800">When should I salt my food?</h3>
+                    <i class="fas fa-chevron-down text-gray-400 transform transition-transform duration-300"></i>
+                </button>
+                <div class="accordion-content px-8 pb-8">
+                    <p class="text-gray-600 leading-relaxed">Salt meat 15-40 minutes before cooking to allow it to penetrate and enhance flavor. Salt vegetables just before cooking to prevent them from releasing too much moisture. For pasta water, salt it when it comes to a boil. Always taste and adjust seasoning at the end of cooking.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Newsletter Section -->
+    <div class="relative tip-gradient-2 py-16 overflow-hidden">
+        <div class="absolute inset-0 bg-black/20"></div>
+        <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="bg-white/10 backdrop-blur-md rounded-3xl p-12 border border-white/20">
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">Weekly Cooking Tips</h2>
+                <p class="text-xl text-white/90 mb-10">Get expert cooking tips and techniques delivered to your inbox every week</p>
+                
+                <form class="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto">
+                    <input type="email" placeholder="Enter your email address" 
+                           class="flex-1 px-6 py-4 rounded-2xl text-gray-800 bg-white/95 backdrop-blur-sm focus:outline-none focus:ring-4 focus:ring-white/50 placeholder-gray-500 font-medium">
+                    <button type="submit" class="bg-white text-gray-800 px-8 py-4 rounded-2xl font-bold hover:shadow-xl transform hover:scale-105 transition-all duration-300 whitespace-nowrap">
+                        Subscribe Now
+                    </button>
+                </form>
+                
+                <p class="text-white/70 text-sm mt-6">Join 25,000+ home cooks. Unsubscribe anytime.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+                <div class="md:col-span-2">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-12 h-12 bg-gradient-to-r from-orange-400 to-pink-500 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-utensils text-white text-xl"></i>
+                        </div>
+                        <span class="text-3xl font-bold bg-gradient-to-r from-orange-400 to-pink-500 bg-clip-text text-transparent">RecipeHub</span>
+                    </div>
+                    <p class="text-gray-400 text-lg leading-relaxed mb-8 max-w-md">Discover and share amazing recipes from around the world. Join our community of passionate food lovers.</p>
+                    
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-12 h-12 bg-gray-800 hover:bg-gradient-to-r hover:from-orange-400 hover:to-pink-500 rounded-xl flex items-center justify-center transition-all duration-300 transform hover:scale-110">
+                            <i class="fab fa-facebook text-xl"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-gray-800 hover:bg-gradient-to-r hover:from-orange-400 hover:to-pink-500 rounded-xl flex items-center justify-center transition-all duration-300 transform hover:scale-110">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-gray-800 hover:bg-gradient-to-r hover:from-orange-400 hover:to-pink-500 rounded-xl flex items-center justify-center transition-all duration-300 transform hover:scale-110">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-gray-800 hover:bg-gradient-to-r hover:from-orange-400 hover:to-pink-500 rounded-xl flex items-center justify-center transition-all duration-300 transform hover:scale-110">
+                            <i class="fab fa-youtube text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-6 text-white">Quick Links</h3>
+                    <ul class="space-y-4">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white transition-colors duration-300 flex items-center space-x-2"><i class="fas fa-home w-4"></i><span>Home</span></a></li>
+                        <li><a href="browse-recipes.html" class="text-gray-400 hover:text-white transition-colors duration-300 flex items-center space-x-2"><i class="fas fa-search w-4"></i><span>Browse Recipes</span></a></li>
+                        <li><a href="recipe-collections.html" class="text-gray-400 hover:text-white transition-colors duration-300 flex items-center space-x-2"><i class="fas fa-folder w-4"></i><span>Collections</span></a></li>
+                        <li><a href="cooking-tips.html" class="text-gray-400 hover:text-white transition-colors duration-300 flex items-center space-x-2"><i class="fas fa-lightbulb w-4"></i><span>Cooking Tips</span></a></li>
+                        <li><a href="add-recipe.html" class="text-gray-400 hover:text-white transition-colors duration-300 flex items-center space-x-2"><i class="fas fa-plus w-4"></i><span>Add Recipe</span></a></li>
+                        <li><a href="profile.html" class="text-gray-400 hover:text-white transition-colors duration-300 flex items-center space-x-2"><i class="fas fa-user w-4"></i><span>Profile</span></a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-6 text-white">Categories</h3>
+                    <ul class="space-y-4">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">Breakfast</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">Lunch</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">Dinner</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">Desserts</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">Healthy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center">
+                <p class="text-gray-400">&copy; 2024 RecipeHub. All rights reserved. Made with ❤️ for food lovers.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/cooking-tips.js"></script>
+</body>
+</html>

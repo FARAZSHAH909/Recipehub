@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RecipeHub - Discover Amazing Recipes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .food-gradient { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .floating { animation: floating 3s ease-in-out infinite; }
+        @keyframes floating { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
+        .pulse-slow { animation: pulse 3s infinite; }
+        .bg-pattern { background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.15) 1px, transparent 0); background-size: 20px 20px; }
+        .glass-effect { backdrop-filter: blur(10px); background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.2); }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white/95 backdrop-blur-md shadow-xl sticky top-0 z-50 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center">
+                    <a href="index.html" class="flex items-center space-x-3 group">
+                        <div class="w-12 h-12 bg-gradient-to-r from-orange-400 to-pink-500 rounded-xl flex items-center justify-center transform group-hover:scale-110 transition-all duration-300">
+                            <i class="fas fa-utensils text-white text-xl"></i>
+                        </div>
+                        <span class="text-3xl font-bold bg-gradient-to-r from-orange-500 to-pink-500 bg-clip-text text-transparent">RecipeHub</span>
+                    </a>
+                </div>
+                
+                <!-- Search Bar -->
+                <div class="hidden md:flex flex-1 max-w-2xl mx-8">
+                    <div class="relative w-full group">
+                        <input type="text" id="searchInput" placeholder="Search for delicious recipes..." 
+                               class="w-full px-6 py-4 pl-14 pr-6 bg-gray-50 border-2 border-gray-200 rounded-2xl focus:outline-none focus:ring-4 focus:ring-orange-200 focus:border-orange-400 transition-all duration-300 text-gray-700 placeholder-gray-400">
+                        <i class="fas fa-search absolute left-5 top-5 text-gray-400 group-focus-within:text-orange-500 transition-colors duration-300"></i>
+                        <div class="absolute right-3 top-3">
+                            <kbd class="px-2 py-1 text-xs font-semibold text-gray-500 bg-gray-200 border border-gray-300 rounded">⌘K</kbd>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Navigation Links -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-orange-500 font-medium text-lg transition-all duration-300 relative group">
+                        Home
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-orange-500 group-hover:w-full transition-all duration-300"></span>
+                    </a>
+                    <a href="browse-recipes.html" class="text-gray-700 hover:text-orange-500 font-medium text-lg transition-all duration-300 relative group">
+                        Browse
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-orange-500 group-hover:w-full transition-all duration-300"></span>
+                    </a>
+                   
+                    <a href="cooking-tips.html" class="bg-gradient-to-r from-orange-500 to-pink-500 text-white px-6 py-3 rounded-xl font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-300">Tips</a>
+                    <a href="add-recipe.html" class="bg-gradient-to-r from-orange-500 to-pink-500 text-white px-6 py-3 rounded-xl font-semibold hover:shadow-lg transform hover:scale-105 transition-all duration-300">
+                        Add Recipe
+                    </a>
+                    <a href="profile.html" class="w-10 h-10 bg-gradient-to-r from-purple-400 to-pink-400 rounded-full flex items-center justify-center text-white font-semibold hover:shadow-lg transform hover:scale-110 transition-all duration-300">
+                        JD
+                    </a>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors duration-300">
+                    <i class="fas fa-bars text-gray-700 text-xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white/95 backdrop-blur-md border-t border-gray-100">
+            <div class="px-4 py-6 space-y-4">
+                <div class="relative">
+                    <input type="text" placeholder="Search recipes..." 
+                           class="w-full px-4 py-3 pl-12 border-2 border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-orange-500">
+                    <i class="fas fa-search absolute left-4 top-4 text-gray-400"></i>
+                </div>
+                <a href="index.html" class="block py-3 text-gray-700 hover:text-orange-500 font-medium text-lg">Home</a>
+                <a href="browse-recipes.html" class="block py-3 text-gray-700 hover:text-orange-500 font-medium text-lg">Browse</a>
+                <a href="add-recipe.html" class="block py-3 text-gray-700 hover:text-orange-500 font-medium text-lg">Add Recipe</a>
+                <a href="profile.html" class="block py-3 text-gray-700 hover:text-orange-500 font-medium text-lg">Profile</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background with animated gradient -->
+        <div class="absolute inset-0 bg-gradient-to-br from-orange-400 via-pink-500 to-purple-600 bg-pattern"></div>
+        <div class="absolute inset-0 bg-black/20"></div>
+        
+        <!-- Floating food icons -->
+        <div class="absolute top-20 left-10 text-6xl opacity-20 floating" style="animation-delay: 0s;">🍕</div>
+        <div class="absolute top-40 right-20 text-5xl opacity-20 floating" style="animation-delay: 1s;">🍔</div>
+        <div class="absolute bottom-40 left-20 text-4xl opacity-20 floating" style="animation-delay: 2s;">🍰</div>
+        <div class="absolute bottom-20 right-10 text-6xl opacity-20 floating" style="animation-delay: 0.5s;">🥗</div>
+        
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="space-y-8">
+                <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">
+                    Discover 
+                    <span class="bg-gradient-to-r from-yellow-300 to-orange-300 bg-clip-text text-transparent">Amazing</span>
+                    <br>Recipes
+                </h1>
+                <p class="text-xl md:text-2xl text-white/90 mb-12 max-w-3xl mx-auto leading-relaxed">
+                    From quick weeknight dinners to special occasion treats, find your next favorite dish in our community of food lovers
+                </p>
+                <div class="flex flex-col sm:flex-row gap-6 justify-center items-center">
+                    <a href="browse-recipes.html" class="group bg-white text-gray-800 px-10 py-5 rounded-2xl font-bold text-lg hover:shadow-2xl transform hover:scale-105 transition-all duration-300 flex items-center space-x-3">
+                        <span>Explore Recipes</span>
+                        <i class="fas fa-arrow-right group-hover:translate-x-2 transition-transform duration-300"></i>
+                    </a>
+                    <a href="add-recipe.html" class="group glass-effect text-white px-10 py-5 rounded-2xl font-bold text-lg hover:shadow-2xl transform hover:scale-105 transition-all duration-300 flex items-center space-x-3">
+                        <i class="fas fa-plus"></i>
+                        <span>Share Recipe</span>
+                    </a>
+                </div>
+                
+                <!-- Stats -->
+                <div class="grid grid-cols-3 gap-8 max-w-2xl mx-auto mt-16">
+                    <div class="text-center">
+                        <div class="text-3xl md:text-4xl font-bold text-white">10K+</div>
+                        <div class="text-white/80 font-medium">Recipes</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl md:text-4xl font-bold text-white">50K+</div>
+                        <div class="text-white/80 font-medium">Users</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl md:text-4xl font-bold text-white">1M+</div>
+                        <div class="text-white/80 font-medium">Reviews</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white animate-bounce">
+            <i class="fas fa-chevron-down text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="py-20 bg-gradient-to-b from-gray-50 to-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-6">Browse by Category</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">Discover recipes organized by meal type and dietary preferences</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+                <div class="category-card group text-center p-8 bg-white rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-500 cursor-pointer card-hover border border-gray-100">
+                    <div class="w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-orange-400 to-orange-600 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-coffee text-3xl text-white"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-800 text-lg mb-2">Breakfast</h3>
+                    <p class="text-gray-500 text-sm">Start your day right</p>
+                </div>
+                
+                <div class="category-card group text-center p-8 bg-white rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-500 cursor-pointer card-hover border border-gray-100">
+                    <div class="w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-green-400 to-green-600 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-hamburger text-3xl text-white"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-800 text-lg mb-2">Lunch</h3>
+                    <p class="text-gray-500 text-sm">Midday delights</p>
+                </div>
+                
+                <div class="category-card group text-center p-8 bg-white rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-500 cursor-pointer card-hover border border-gray-100">
+                    <div class="w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-red-400 to-red-600 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-drumstick-bite text-3xl text-white"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-800 text-lg mb-2">Dinner</h3>
+                    <p class="text-gray-500 text-sm">Evening feasts</p>
+                </div>
+                
+                <div class="category-card group text-center p-8 bg-white rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-500 cursor-pointer card-hover border border-gray-100">
+                    <div class="w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-pink-400 to-pink-600 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-ice-cream text-3xl text-white"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-800 text-lg mb-2">Desserts</h3>
+                    <p class="text-gray-500 text-sm">Sweet endings</p>
+                </div>
+                
+                <div class="category-card group text-center p-8 bg-white rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-500 cursor-pointer card-hover border border-gray-100">
+                    <div class="w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-blue-400 to-blue-600 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-glass-cheers text-3xl text-white"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-800 text-lg mb-2">Drinks</h3>
+                    <p class="text-gray-500 text-sm">Refreshing beverages</p>
+                </div>
+                
+                <div class="category-card group text-center p-8 bg-white rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-500 cursor-pointer card-hover border border-gray-100">
+                    <div class="w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-purple-400 to-purple-600 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                        <i class="fas fa-apple-alt text-3xl text-white"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-800 text-lg mb-2">Healthy</h3>
+                    <p class="text-gray-500 text-sm">Nutritious choices</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+
+    <!-- Recent Additions Section -->
+    <section class="py-20  bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-gray-800 mb-6">Featured Recipes</h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">Hand-picked recipes that our community community</p>
+            </div>
+            
+            <div id="recentRecipes" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Recent recipes will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="py-20 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-orange-500 via-pink-500 to-purple-600"></div>
+        <div class="absolute inset-0 bg-pattern opacity-30"></div>
+        
+        <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="bg-white/10 backdrop-blur-md rounded-3xl p-12 border border-white/20">
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-6">Stay Updated</h2>
+                <p class="text-xl text-white/90 mb-10">Get the latest recipes and cooking tips delivered to your inbox</p>
+                
+                <form id="newsletterForm" class="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto">
+                    <input type="email" id="emailInput" placeholder="Enter your email address" 
+                           class="flex-1 px-6 py-4 rounded-2xl text-gray-800 bg-white/95 backdrop-blur-sm focus:outline-none focus:ring-4 focus:ring-white/50 placeholder-gray-500 font-medium">
+                    <button type="submit" class="bg-white text-gray-800 px-8 py-4 rounded-2xl font-bold hover:shadow-xl transform hover:scale-105 transition-all duration-300 whitespace-nowrap">
+                        Subscribe Now
+                    </button>
+                </form>
+                
+                <p class="text-white/70 text-sm mt-6">Join 50,000+ food lovers. Unsubscribe anytime.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+                <div class="md:col-span-2">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-12 h-12 bg-gradient-to-r from-orange-400 to-pink-500 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-utensils text-white text-xl"></i>
+                        </div>
+                        <span class="text-3xl font-bold bg-gradient-to-r from-orange-400 to-pink-500 bg-clip-text text-transparent">RecipeHub</span>
+                    </div>
+                    <p class="text-gray-400 text-lg leading-relaxed mb-8 max-w-md">Discover and share amazing recipes from around the world. Join our community of passionate food lovers.</p>
+                    
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-12 h-12 bg-gray-800 hover:bg-gradient-to-r hover:from-orange-400 hover:to-pink-500 rounded-xl flex items-center justify-center transition-all duration-300 transform hover:scale-110">
+                            <i class="fab fa-facebook text-xl"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-gray-800 hover:bg-gradient-to-r hover:from-orange-400 hover:to-pink-500 rounded-xl flex items-center justify-center transition-all duration-300 transform hover:scale-110">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-gray-800 hover:bg-gradient-to-r hover:from-orange-400 hover:to-pink-500 rounded-xl flex items-center justify-center transition-all duration-300 transform hover:scale-110">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 bg-gray-800 hover:bg-gradient-to-r hover:from-orange-400 hover:to-pink-500 rounded-xl flex items-center justify-center transition-all duration-300 transform hover:scale-110">
+                            <i class="fab fa-youtube text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-6 text-white">Quick Links</h3>
+                    <ul class="space-y-4">
+                        <li><a href="index.html" class="text-gray-400 hover:text-white transition-colors duration-300 flex items-center space-x-2"><i class="fas fa-home w-4"></i><span>Home</span></a></li>
+                        <li><a href="browse-recipes.html" class="text-gray-400 hover:text-white transition-colors duration-300 flex items-center space-x-2"><i class="fas fa-search w-4"></i><span>Browse Recipes</span></a></li>
+                        <li><a href="add-recipe.html" class="text-gray-400 hover:text-white transition-colors duration-300 flex items-center space-x-2"><i class="fas fa-plus w-4"></i><span>Add Recipe</span></a></li>
+                        <li><a href="profile.html" class="text-gray-400 hover:text-white transition-colors duration-300 flex items-center space-x-2"><i class="fas fa-user w-4"></i><span>Profile</span></a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-6 text-white">Categories</h3>
+                    <ul class="space-y-4">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">Breakfast</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">Lunch</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">Dinner</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">Desserts</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors duration-300">Healthy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center">
+                <p class="text-gray-400">&copy; 2024 RecipeHub. All rights reserved. Made with ❤️ for food lovers.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
